@@ -1,0 +1,186 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidMediaType(value) {
+      return value is string && value in ['ANIME', 'MOVIE', 'TV_SERIES'];
+    }
+
+    function isValidWatchStatus(value) {
+      return value is string && value in ['WATCHING', 'WATCHED', 'PLAN_TO_WATCH'];
+    }
+
+    function isValidVote(value) {
+      return value is string && value in ['UP', 'DOWN'];
+    }
+
+    function isValidMediaItem(data) {
+      return data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        isValidMediaType(data.mediaType) &&
+        isValidWatchStatus(data.watchStatus) &&
+        data.currentEpisode is int && data.currentEpisode >= 0 && data.currentEpisode <= 10000 &&
+        data.totalEpisodes is int && data.totalEpisodes >= 0 && data.totalEpisodes <= 10000 &&
+        data.rating is int && data.rating >= 0 && data.rating <= 10 &&
+        data.genres is list && data.genres.size() <= 10 && (data.genres.size() == 0 || (data.genres[0] is string && data.genres[0].size() <= 40)) &&
+        (!('posterUrl' in data) || (data.posterUrl is string && data.posterUrl.size() <= 1000)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        (!('releaseYear' in data) || (data.releaseYear is int && data.releaseYear >= 0 && data.releaseYear <= 2100));
+    }
+
+    function isValidSuggestionFeedback(data) {
+      return data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        isValidMediaType(data.mediaType) &&
+        isValidVote(data.vote) &&
+        (!('reason' in data) || (data.reason is string && data.reason.size() <= 300)) &&
+        (!('posterUrl' in data) || (data.posterUrl is string && data.posterUrl.size() <= 1000));
+    }
+
+    function isValidRecommendation(data) {
+      return data.userId is string && data.userId == request.auth.uid && data.userId.size() <= 128 &&
+        data.slotIndex is int && data.slotIndex >= 0 && data.slotIndex <= 2 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        isValidMediaType(data.mediaType) &&
+        data.pitch is string && data.pitch.size() >= 1 && data.pitch.size() <= 320 &&
+        (!('basedOn' in data) || (data.basedOn is string && data.basedOn.size() <= 160)) &&
+        data.genres is list && data.genres.size() <= 6 && (data.genres.size() == 0 || (data.genres[0] is string && data.genres[0].size() <= 40)) &&
+        data.estimatedEpisodes is int && data.estimatedEpisodes >= 0 && data.estimatedEpisodes <= 10000 &&
+        (!('posterUrl' in data) || (data.posterUrl is string && data.posterUrl.size() <= 1000));
+    }
+
+    match /users/{userId} {
+      // Tracked anime, movies, and TV series
+      match /media_items/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(itemId) &&
+          incoming().keys().hasAll([
+            'userId', 'title', 'mediaType', 'watchStatus',
+            'currentEpisode', 'totalEpisodes', 'rating', 'genres',
+            'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'title', 'mediaType', 'watchStatus',
+            'currentEpisode', 'totalEpisodes', 'rating', 'genres',
+            'posterUrl', 'notes', 'releaseYear',
+            'createdAt', 'updatedAt'
+          ]) &&
+          isValidMediaItem(incoming()) &&
+          incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+          incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+        allow update: if isOwner(userId) &&
+          isValidId(itemId) &&
+          isValidMediaItem(incoming()) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+          (
+            // Action 1: Progress update (episode & optional status/rating bump)
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'currentEpisode', 'totalEpisodes', 'watchStatus', 'updatedAt'
+            ]) ||
+            // Action 2: Full metadata edit
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'mediaType', 'watchStatus', 'currentEpisode', 'totalEpisodes',
+              'rating', 'genres', 'posterUrl', 'notes', 'releaseYear', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      // Thumbs up / thumbs down suggestion taste feedback
+      match /suggestion_feedback/{feedbackId} {
+        allow get: if isOwner(userId) && isValidId(feedbackId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(feedbackId) &&
+          incoming().keys().hasAll([
+            'userId', 'title', 'mediaType', 'vote', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'title', 'mediaType', 'vote', 'reason', 'posterUrl', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidSuggestionFeedback(incoming()) &&
+          incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+          incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+        allow update: if isOwner(userId) &&
+          isValidId(feedbackId) &&
+          isValidSuggestionFeedback(incoming()) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'vote', 'reason', 'posterUrl', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(feedbackId);
+      }
+
+      // Top 3 personalized recommendations
+      match /recommendations/{recId} {
+        allow get: if isOwner(userId) && isValidId(recId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(recId) &&
+          incoming().keys().hasAll([
+            'userId', 'slotIndex', 'title', 'mediaType', 'pitch',
+            'genres', 'estimatedEpisodes', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'slotIndex', 'title', 'mediaType', 'pitch',
+            'basedOn', 'genres', 'estimatedEpisodes', 'posterUrl',
+            'createdAt', 'updatedAt'
+          ]) &&
+          isValidRecommendation(incoming()) &&
+          incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+          incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+        allow update: if isOwner(userId) &&
+          isValidId(recId) &&
+          isValidRecommendation(incoming()) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'slotIndex', 'title', 'mediaType', 'pitch', 'basedOn',
+            'genres', 'estimatedEpisodes', 'posterUrl', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(recId);
+      }
+    }
+  }
+}

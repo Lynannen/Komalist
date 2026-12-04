@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "An anime, movie, or TV series tracked by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the anime, movie, or TV series (1-160 chars)."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["ANIME", "MOVIE", "TV_SERIES"],
+          "description": "Category of the media item."
+        },
+        "watchStatus": {
+          "type": "string",
+          "enum": ["WATCHING", "WATCHED", "PLAN_TO_WATCH"],
+          "description": "Current viewing status."
+        },
+        "currentEpisode": {
+          "type": "integer",
+          "description": "Current episode watched (0-10000)."
+        },
+        "totalEpisodes": {
+          "type": "integer",
+          "description": "Total episodes (0 if unknown, 1 for movies, up to 10000)."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "User rating from 0 (unrated) to 10."
+        },
+        "genres": {
+          "type": "array",
+          "description": "Up to 10 genre tags."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "Optional full-color poster URL (up to 1000 chars)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional personal notes (up to 500 chars)."
+        },
+        "releaseYear": {
+          "type": "integer",
+          "description": "Optional release year (0 if unknown, or 1900-2100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "mediaType",
+        "watchStatus",
+        "currentEpisode",
+        "totalEpisodes",
+        "rating",
+        "genres",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SuggestionFeedback": {
+      "title": "SuggestionFeedback",
+      "description": "User thumbs-up or thumbs-down taste feedback for a suggested title.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Suggested title rated by the user (1-160 chars)."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["ANIME", "MOVIE", "TV_SERIES"],
+          "description": "Category of the suggested title."
+        },
+        "vote": {
+          "type": "string",
+          "enum": ["UP", "DOWN"],
+          "description": "UP for liked/valid suggestion, DOWN for disliked/rejected suggestion."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Optional pitch or context note (up to 300 chars)."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "Optional full-color poster URL (up to 1000 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "mediaType",
+        "vote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Recommendation": {
+      "title": "Recommendation",
+      "description": "One of the top 3 personalized AI recommendations displayed at the top of the app.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "slotIndex": {
+          "type": "integer",
+          "description": "Display slot index (0, 1, or 2)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Recommended title (1-160 chars)."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["ANIME", "MOVIE", "TV_SERIES"],
+          "description": "Category of the recommended title."
+        },
+        "pitch": {
+          "type": "string",
+          "description": "Short personalized pitch in Italian (1-320 chars)."
+        },
+        "basedOn": {
+          "type": "string",
+          "description": "Optional reference title or taste anchor (up to 160 chars)."
+        },
+        "genres": {
+          "type": "array",
+          "description": "Up to 6 genre tags."
+        },
+        "estimatedEpisodes": {
+          "type": "integer",
+          "description": "Estimated episode count (0-10000)."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "Optional full-color poster URL (up to 1000 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "slotIndex",
+        "title",
+        "mediaType",
+        "pitch",
+        "genres",
+        "estimatedEpisodes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/media_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "User's private watchlist of anime, movies, and TV series."
+    },
+    "/users/{userId}/suggestion_feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/SuggestionFeedback" },
+      "description": "User's thumbs-up and thumbs-down taste signals on suggestions."
+    },
+    "/users/{userId}/recommendations/{recId}": {
+      "schema": { "$ref": "#/entities/Recommendation" },
+      "description": "User's top 3 AI-generated recommendations."
+    }
+  }
+}

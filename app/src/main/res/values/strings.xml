@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">KomaList</string>
+    <string name="app_tagline">IL TUO TRACKER MANGA PER ANIME, FILM E SERIE TV</string>
+    <string name="sign_in_google">ACCEDI CON GOOGLE</string>
+    <string name="sign_in_subtitle">Sincronizza la tua lista nel cloud e attiva i comandi vocali e i consigli AI.</string>
+    <string name="sign_out">Esci</string>
+
+    <string name="section_suggestions_title">CONSIGLI PER TE</string>
+    <string name="section_suggestions_badge">TOP 3</string>
+    <string name="suggestions_refresh">Rigenera consigli</string>
+    <string name="suggestions_loading">L\'AI sta cercando 3 titoli per i tuoi gusti…</string>
+    <string name="suggestions_empty">Premi aggiorna o usa il microfono per ricevere 3 consigli su misura.</string>
+    <string name="thumb_up_cd">Pollice in su: suggerimento valido</string>
+    <string name="thumb_down_cd">Pollice in giù: non mi interessa</string>
+    <string name="add_suggestion_cd">Aggiungi a Da guardare</string>
+
+    <string name="section_news_badge">NEWS</string>
+    <string name="section_news_title">NOVITÀ SUI TUOI TITOLI</string>
+    <string name="section_news_minimal_title">Novità sui tuoi titoli</string>
+    <string name="news_refresh_cd">Aggiorna news</string>
+    <string name="news_loading">Controllo nuovi episodi, stagioni e film per la tua lista…</string>
+    <string name="news_empty_no_items">Aggiungi titoli in Sto guardando, Visti o Da guardare (o metti Pollice su nei consigli) per ricevere qui le news su nuovi episodi e film in uscita.</string>
+    <string name="news_empty_compact">Aggiungi o salva una serie per vedere qui nuovi episodi e film in uscita.</string>
+    <string name="news_empty_no_updates">Nessun nuovo episodio o film imminente trovato al momento per i tuoi titoli. Premi aggiorna più tardi!</string>
+    <string name="news_see_all">VEDI TUTTE</string>
+
+    <string name="home_tab_suggestions">CONSIGLI</string>
+    <string name="home_tab_my_list">MIA LISTA</string>
+    <string name="action_interested_short">MI INTERESSA</string>
+    <string name="action_discard_short">SCARTA</string>
+    <string name="detail_tap_more_minimal">Trama, trailer e AI ›</string>
+    <string name="gemini_orb_idle_hint">Tocca per parlare con Gemini</string>
+    <string name="gemini_orb_stop_hint">Parla pure, tocca il cerchio quando hai finito</string>
+    <string name="gemini_orb_thinking">Gemini sta ascoltando e cercando…</string>
+    <string name="gemini_chat_pill_label">Scrivi o apri chat Gemini</string>
+    <string name="gemini_assistant_title">ASSISTENTE GEMINI</string>
+
+    <string name="status_watching">Sto guardando</string>
+    <string name="status_watched">Visti</string>
+    <string name="status_plan_to_watch">Da guardare</string>
+
+    <string name="type_all">Tutti</string>
+    <string name="type_anime">Anime</string>
+    <string name="type_movie">Film</string>
+    <string name="type_tv_series">Serie TV</string>
+
+    <string name="voice_mic_cd">Attiva registrazione vocale</string>
+    <string name="voice_listening">REGISTRAZIONE ATTIVA — PARLA PURE</string>
+    <string name="voice_manual_stop_hint">Nessuno stop automatico: premi FERMA quando hai finito</string>
+    <string name="voice_stop_and_send">FERMA E INVIA</string>
+    <string name="voice_cancel_recording">Annulla registrazione</string>
+    <string name="voice_processing">GEMINI STA ELABORANDO…</string>
+    <string name="voice_ready_prompt">Tocca il microfono, parla con calma e premi Ferma alla fine</string>
+    <string name="voice_permission_needed">Serve il permesso microfono per parlare con l\'assistente Gemini.</string>
+    <string name="voice_grant_permission">CONCEDI MICROFONO</string>
+    <string name="voice_send_command">INVIA</string>
+    <string name="voice_input_hint">Chiedi a Gemini o aggiungi una serie…</string>
+    <string name="voice_tts_on_cd">Voce assistente attiva: tocca per silenziare</string>
+    <string name="voice_tts_off_cd">Voce assistente silenziata: tocca per attivare</string>
+    <string name="voice_clear_chat_cd">Nuova conversazione</string>
+    <string name="already_watched_cd">Già visto: indica se tutto o fino a un episodio</string>
+    <string name="detail_plot_badge">TRAMA ESTESA</string>
+    <string name="detail_plot_loading">L\'AI sta preparando trama e dettagli senza spoiler…</string>
+    <string name="detail_qa_hint">Chiedi sull\'opera (es. fa paura? è un isekai?)…</string>
+    <string name="detail_tap_more">TRAMA E CHIEDI AI ›</string>
+    <string name="detail_read_plot">LEGGI</string>
+    <string name="detail_stop_plot">FERMA</string>
+    <string name="detail_read_plot_cd">Leggi la trama no spoiler ad alta voce con tono entusiasta</string>
+    <string name="detail_stop_plot_cd">Ferma la lettura della trama</string>
+    <string name="trailers_section_badge">TRAILER VIDEO</string>
+    <string name="trailers_section_subtitle">ITA &amp; JAP SUB ITA</string>
+    <string name="trailers_loading">Cerco trailer italiano e giapponese sub ITA…</string>
+    <string name="trailer_play_cd">Riproduci %1$s</string>
+    <string name="thumbs_up_prompt">Cosa vuoi fare con questo titolo?</string>
+    <string name="thumbs_down_prompt">Scegli un motivo rapido oppure parlane con Gemini:</string>
+    <string name="thumbs_debate_hint">Es: Non mi ispira l\'ambientazione…</string>
+
+    <string name="action_add_manual">Aggiungi</string>
+    <string name="action_ask_advice">Consigli</string>
+    <string name="action_save">SALVA</string>
+    <string name="action_delete">ELIMINA</string>
+    <string name="action_cancel">ANNULLA</string>
+
+    <string name="empty_watching">Nessun titolo in corso. Premi il microfono e di\' \"Aggiungi Jujutsu Kaisen agli anime che sto guardando\".</string>
+    <string name="empty_watched">Nessun titolo ancora completato. Segna cosa hai visto per migliorare i consigli AI!</string>
+    <string name="empty_plan">Lista da guardare vuota. Metti pollice in su a un consiglio o aggiungilo a voce!</string>
+
+    <string name="cd_poster">Locandina a colori di %1$s</string>
+    <string name="cd_increment_ep">Aumenta episodio</string>
+    <string name="cd_decrement_ep">Riduci episodio</string>
+    <string name="cd_search">Cerca nella lista</string>
+    <string name="cd_close">Chiudi</string>
+    <string name="cd_profile_menu">Menu profilo</string>
+    <string name="cd_hero_art">Illustrazione manga in bianco e nero di KomaList</string>
+</resources>

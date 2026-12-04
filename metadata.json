@@ -1,0 +1,6 @@
+{
+  "name": "KomaList",
+  "description": "Tracker in stile manga giapponese per anime, film e serie TV con suggerimenti AI e comandi vocali.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
